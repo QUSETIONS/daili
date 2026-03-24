@@ -1,0 +1,62 @@
+IP Quality Audit Report ¡ª 2026-03-23 00:09:36
+============================================================
+
+Total IPs checked: 50
+Grade A (Residential):       1
+Grade B (Datacenter Clean):  4
+Grade C (Proxy Flagged):     7
+Grade D (Proxy+Datacenter):  38
+
+--- CLEAN (Protected) ---
+  [B] 185.24.9.92 | CA/Toronto | DataCamp Limited | via ??CA-79.127.200.169-0157
+  [B] 51.142.120.58 | GB/City of London | Microsoft Corporation | via ??GB-20.108.11.0-0180
+  [B] 62.112.222.103 | PL/Warsaw | G-Core Labs S.A. | via ??PL-62.112.222.103-0204
+  [A] 144.31.1.106 | PL/Warsaw | H2nexus LTD | via ??PL-144.31.1.103-0211
+  [B] 54.65.183.120 | JP/Tokyo | Amazon.com, Inc. | via ??JP-54.65.183.120-0215
+
+--- DIRTY (Blacklisted) ---
+  [C] 173.244.56.6 | US/Us-az | PROXY_FLAGGED | GSL Networks Pty LTD | via ??HK-13.75.95.54-0000
+  [D] 37.19.198.236 | US/New York | PROXY+DATACENTER | Datacamp Limited | via ??US-37.19.198.236-0156
+  [D] 156.146.38.169 | US/Dallas | PROXY+DATACENTER | Datacamp Limited | via ??US-156.146.38.169-0158
+  [D] 156.146.38.167 | US/Dallas | PROXY+DATACENTER | Datacamp Limited | via ??US-156.146.38.167-0159
+  [D] 156.146.38.170 | US/Dallas | PROXY+DATACENTER | Datacamp Limited | via ??US-156.146.38.170-0160
+  [D] 173.234.29.2 | US/Chicago | PROXY+DATACENTER | Dedicated.com | via ??US-173.234.29.2-0161
+  [D] 137.184.174.93 | CA/Toronto | PROXY+DATACENTER | DigitalOcean, LLC | via ??CA-137.184.174.93-0162
+  [D] 104.192.226.106 | US/Los Angeles | PROXY+DATACENTER | Dedicated.com | via ??US-104.192.226.106-0165
+  [D] 79.127.233.170 | CA/Vancouver | PROXY+DATACENTER | Datacamp Limited | via ??CA-79.127.233.170-0166
+  [D] 79.127.233.181 | CA/Vancouver | PROXY+DATACENTER | Datacamp Limited | via ??CA-134.195.198.147-0167
+  [D] 78.142.192.194 | NL/Amsterdam | PROXY+DATACENTER | xTom GmbH | via ??NL-194.124.216.186-0168
+  [D] 57.129.140.88 | GB/Steventon | PROXY+DATACENTER | OVH SAS | via ??GB-57.129.140.88-0169
+  [C] 38.165.231.25 | EC/Quito | PROXY_FLAGGED | IPXON Networks | via ??EC-38.165.231.25-0170
+  [D] 109.201.152.181 | NL/Rozendaal | PROXY+DATACENTER | NForce Entertainment B.V. | via ??NL-109.201.152.181-0171
+  [D] 193.29.139.233 | NL/Amsterdam | PROXY+DATACENTER | Greenhost BV | via ??GB-82.38.31.210-0172
+  [D] 193.29.139.251 | NL/Amsterdam | PROXY+DATACENTER | Greenhost BV | via ??NL-193.29.139.251-0173
+  [D] 193.29.139.237 | NL/Amsterdam | PROXY+DATACENTER | Greenhost BV | via ??GB-82.38.31.99-0174
+  [D] 193.29.139.217 | NL/Amsterdam | PROXY+DATACENTER | Greenhost BV | via ??GB-82.38.31.218-0175
+  [D] 193.29.139.141 | NL/Amsterdam | PROXY+DATACENTER | Greenhost BV | via ??NL-193.29.139.141-0176
+  [D] 193.29.139.199 | NL/Amsterdam | PROXY+DATACENTER | Greenhost BV | via ??GB-82.38.31.189-0177
+  [D] 193.29.139.206 | NL/Amsterdam | PROXY+DATACENTER | Greenhost BV | via ??GB-82.38.31.187-0178
+  [D] 193.29.139.189 | NL/Amsterdam | PROXY+DATACENTER | Greenhost BV | via ??GB-82.38.31.202-0179
+  [D] 193.29.139.207 | NL/Amsterdam | PROXY+DATACENTER | Greenhost BV | via ??GB-82.38.31.194-0182
+  [D] 193.29.139.227 | NL/Amsterdam | PROXY+DATACENTER | Greenhost BV | via ??GB-82.38.31.208-0185
+  [D] 193.29.139.173 | NL/Amsterdam | PROXY+DATACENTER | Greenhost BV | via ??GB-82.38.31.205-0186
+  [D] 193.29.139.143 | NL/Amsterdam | PROXY+DATACENTER | Greenhost BV | via ??GB-82.38.31.176-0188
+  [D] 158.173.20.171 | NL/Amsterdam | PROXY+DATACENTER | Datacamp Limited | via ??NL-158.173.20.171-0189
+  [D] 193.29.139.179 | NL/Amsterdam | PROXY+DATACENTER | Greenhost BV | via ??GB-82.38.31.179-0190
+  [D] 193.29.139.157 | NL/Amsterdam | PROXY+DATACENTER | Greenhost BV | via ??GB-82.38.31.217-0191
+  [D] 193.29.139.202 | NL/Amsterdam | PROXY+DATACENTER | Greenhost BV | via ??NL-193.29.139.202-0194
+  [D] 193.29.139.162 | NL/Amsterdam | PROXY+DATACENTER | Greenhost BV | via ??GB-82.38.31.214-0195
+  [D] 193.29.139.167 | NL/Amsterdam | PROXY+DATACENTER | Greenhost BV | via ??GB-82.38.31.35-0197
+  [D] 193.29.139.197 | NL/Amsterdam | PROXY+DATACENTER | Greenhost BV | via ??GB-82.38.31.191-0200
+  [D] 51.15.17.169 | NL/Haarlem | PROXY+DATACENTER | Online SAS NL | via ??NL-51.15.17.169-0202
+  [D] 121.127.46.147 | SE/Stockholm | PROXY+DATACENTER | Datacamp Limited | via ??SE-121.127.46.147-0203
+  [D] 141.98.101.178 | GB/Stretford | PROXY+DATACENTER | M247 Europe SRL | via ??GB-141.98.101.178-0206
+  [D] 193.29.139.216 | NL/Amsterdam | PROXY+DATACENTER | Greenhost BV | via ??GB-82.38.31.82-0207
+  [D] 141.98.101.182 | GB/Stretford | PROXY+DATACENTER | M247 Europe SRL | via ??GB-141.98.101.182-0208
+  [D] 46.183.217.204 | LV/Riga | PROXY+DATACENTER | SIA RixHost | via ??LV-46.183.217.204-0209
+  [C] 138.186.142.80 | PA/Panama City | PROXY_FLAGGED | Sondatech S.A.S. | via ??PA-138.186.142.80-0210
+  [C] 38.244.136.233 | FI/Helsinki | PROXY_FLAGGED | Scalaxy B.V. | via ??FI-38.244.136.233-0212
+  [C] 138.186.142.81 | PA/Panama City | PROXY_FLAGGED | Sondatech S.A.S. | via ??PA-138.186.142.81-0213
+  [C] 195.66.25.220 | LT/Vilnius | PROXY_FLAGGED | Global Connectivity Solutions LLP | via ??LT-195.66.25.220-0214
+  [D] 149.22.87.204 | JP/Tokyo | PROXY+DATACENTER | Datacamp Limited | via ??JP-149.22.87.204-0217
+  [C] 185.176.221.72 | LV/Riga | PROXY_FLAGGED | 2 Cloud Ltd. | via ??LV-185.176.221.72-0219

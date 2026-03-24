@@ -1,0 +1,7 @@
+route:
+  receiver: blackhole
+  group_by: ['alertname', 'team', 'severity']
+
+receivers:
+  - name: blackhole
+

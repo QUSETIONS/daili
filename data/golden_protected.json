@@ -1,0 +1,73 @@
+{
+  "timestamp": "2026-03-23 00:09:36",
+  "description": "Protected clean IPs \u2014 Grade A (residential) and Grade B (datacenter clean)",
+  "total": 5,
+  "residential_count": 1,
+  "ips": [
+    {
+      "ip": "185.24.9.92",
+      "country": "CA",
+      "city": "Toronto",
+      "isp": "DataCamp Limited",
+      "org": "Cdn77 TOR",
+      "as": "AS60068 Datacamp Limited",
+      "proxy_name": "??CA-79.127.200.169-0157",
+      "proxy_detected": false,
+      "hosting_detected": true,
+      "grade": "B",
+      "label": "DATACENTER_CLEAN"
+    },
+    {
+      "ip": "51.142.120.58",
+      "country": "GB",
+      "city": "City of London",
+      "isp": "Microsoft Corporation",
+      "org": "Microsoft Azure Cloud (uksouth)",
+      "as": "AS8075 Microsoft Corporation",
+      "proxy_name": "??GB-20.108.11.0-0180",
+      "proxy_detected": false,
+      "hosting_detected": true,
+      "grade": "B",
+      "label": "DATACENTER_CLEAN"
+    },
+    {
+      "ip": "62.112.222.103",
+      "country": "PL",
+      "city": "Warsaw",
+      "isp": "G-Core Labs S.A.",
+      "org": "GCL",
+      "as": "AS199524 G-Core Labs S.A.",
+      "proxy_name": "??PL-62.112.222.103-0204",
+      "proxy_detected": false,
+      "hosting_detected": true,
+      "grade": "B",
+      "label": "DATACENTER_CLEAN"
+    },
+    {
+      "ip": "144.31.1.106",
+      "country": "PL",
+      "city": "Warsaw",
+      "isp": "H2nexus LTD",
+      "org": "H2nexus LTD",
+      "as": "AS215730 H2NEXUS LTD",
+      "proxy_name": "??PL-144.31.1.103-0211",
+      "proxy_detected": false,
+      "hosting_detected": false,
+      "grade": "A",
+      "label": "RESIDENTIAL"
+    },
+    {
+      "ip": "54.65.183.120",
+      "country": "JP",
+      "city": "Tokyo",
+      "isp": "Amazon.com, Inc.",
+      "org": "AWS EC2 (ap-northeast-1)",
+      "as": "AS16509 Amazon.com, Inc.",
+      "proxy_name": "??JP-54.65.183.120-0215",
+      "proxy_detected": false,
+      "hosting_detected": true,
+      "grade": "B",
+      "label": "DATACENTER_CLEAN"
+    }
+  ]
+}

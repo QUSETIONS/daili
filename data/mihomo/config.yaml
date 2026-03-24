@@ -1,0 +1,45 @@
+mixed-port: 7890
+socks-port: 7891
+external-controller: 127.0.0.1:9090
+allow-lan: true
+mode: global
+log-level: warning
+ipv6: false
+dns:
+  enable: true
+  listen: 0.0.0.0:1053
+  enhanced-mode: redir-host
+  nameserver:
+  - 223.5.5.5
+  - 119.29.29.29
+  - 8.8.8.8
+proxy-providers:
+  v2ray-aggregator:
+    type: http
+    url: https://raw.githubusercontent.com/mahdibland/V2RayAggregator/master/sub/sub_merge_yaml.yml
+    interval: 1800
+    path: ./providers/v2ray-agg.yaml
+    health-check:
+      enable: true
+      url: http://cp.cloudflare.com/generate_204
+      interval: 120
+  ermaozi:
+    type: http
+    url: https://raw.githubusercontent.com/ermaozi/get_subscribe/main/subscribe/clash.yml
+    interval: 1800
+    path: ./providers/ermaozi.yaml
+    health-check:
+      enable: true
+      url: http://cp.cloudflare.com/generate_204
+      interval: 120
+proxy-groups:
+- name: GLOBAL
+  type: url-test
+  use:
+  - v2ray-aggregator
+  - ermaozi
+  url: http://cp.cloudflare.com/generate_204
+  interval: 120
+  tolerance: 100
+rules:
+- MATCH,GLOBAL

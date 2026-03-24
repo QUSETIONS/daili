@@ -1,0 +1,41 @@
+services:
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+
+  api:
+    build: .
+    restart: unless-stopped
+    command: ["proxy-pool", "api", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      PROXY_POOL_STORAGE_BACKEND: redis
+      PROXY_POOL_REDIS_URL: redis://redis:6379/0
+      PROXY_POOL_SOURCE_FILE: /data/proxies.txt
+    depends_on:
+      - redis
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
+
+  worker:
+    build: .
+    restart: unless-stopped
+    command: ["proxy-pool", "worker"]
+    environment:
+      PROXY_POOL_STORAGE_BACKEND: redis
+      PROXY_POOL_REDIS_URL: redis://redis:6379/0
+      PROXY_POOL_SOURCE_FILE: /data/proxies.txt
+      PROXY_POOL_WORKER_INTERVAL_SECONDS: "60"
+    depends_on:
+      - redis
+    volumes:
+      - ./data:/data
+
+volumes:
+  redis-data:
+

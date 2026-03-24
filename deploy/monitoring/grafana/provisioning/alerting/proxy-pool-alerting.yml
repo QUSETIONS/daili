@@ -1,0 +1,188 @@
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: proxy-pool-operations
+    folder: Proxy Pool
+    interval: 60s
+    rules:
+      - uid: proxy_pool_low_availability
+        title: Proxy pool availability low
+        condition: B
+        for: 5m
+        noDataState: Alerting
+        execErrState: Alerting
+        labels:
+          team: proxy-platform
+          severity: warning
+        annotations:
+          summary: Proxy availability dropped below target
+          description: The available proxy ratio is below the safe operating threshold.
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange:
+              from: 300
+              to: 0
+            model:
+              expr: proxy_pool_available_ratio
+              intervalMs: 1000
+              maxDataPoints: 43200
+              refId: A
+              instant: true
+              range: false
+          - refId: B
+            datasourceUid: __expr__
+            relativeTimeRange:
+              from: 0
+              to: 0
+            model:
+              datasource:
+                type: __expr__
+                uid: __expr__
+              conditions:
+                - evaluator:
+                    type: lt
+                    params:
+                      - 0.25
+                  operator:
+                    type: and
+                  query:
+                    params:
+                      - A
+                  reducer:
+                    type: last
+                  type: query
+              expression: A
+              intervalMs: 1000
+              maxDataPoints: 43200
+              refId: B
+              type: classic_conditions
+
+      - uid: proxy_pool_high_failure_rate
+        title: Proxy pool failure rate high
+        condition: B
+        for: 5m
+        noDataState: Alerting
+        execErrState: Alerting
+        labels:
+          team: proxy-platform
+          severity: critical
+        annotations:
+          summary: Failure rate is above the acceptable threshold
+          description: Blacklisted or failed proxies are consuming too much of the pool.
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange:
+              from: 300
+              to: 0
+            model:
+              expr: proxy_pool_failure_rate
+              intervalMs: 1000
+              maxDataPoints: 43200
+              refId: A
+              instant: true
+              range: false
+          - refId: B
+            datasourceUid: __expr__
+            relativeTimeRange:
+              from: 0
+              to: 0
+            model:
+              datasource:
+                type: __expr__
+                uid: __expr__
+              conditions:
+                - evaluator:
+                    type: gt
+                    params:
+                      - 0.25
+                  operator:
+                    type: and
+                  query:
+                    params:
+                      - A
+                  reducer:
+                    type: last
+                  type: query
+              expression: A
+              intervalMs: 1000
+              maxDataPoints: 43200
+              refId: B
+              type: classic_conditions
+
+      - uid: proxy_pool_average_score_drop
+        title: Proxy pool average score low
+        condition: B
+        for: 10m
+        noDataState: Alerting
+        execErrState: Alerting
+        labels:
+          team: proxy-platform
+          severity: warning
+        annotations:
+          summary: Proxy quality is trending down
+          description: The average proxy score has fallen below the operational target.
+        data:
+          - refId: A
+            datasourceUid: prometheus
+            relativeTimeRange:
+              from: 300
+              to: 0
+            model:
+              expr: proxy_pool_average_score
+              intervalMs: 1000
+              maxDataPoints: 43200
+              refId: A
+              instant: true
+              range: false
+          - refId: B
+            datasourceUid: __expr__
+            relativeTimeRange:
+              from: 0
+              to: 0
+            model:
+              datasource:
+                type: __expr__
+                uid: __expr__
+              conditions:
+                - evaluator:
+                    type: lt
+                    params:
+                      - 0.4
+                  operator:
+                    type: and
+                  query:
+                    params:
+                      - A
+                  reducer:
+                    type: last
+                  type: query
+              expression: A
+              intervalMs: 1000
+              maxDataPoints: 43200
+              refId: B
+              type: classic_conditions
+
+contactPoints:
+  - orgId: 1
+    name: Proxy Pool Alerts
+    receivers:
+      - uid: proxy-pool-alertmanager
+        type: prometheus-alertmanager
+        disableResolveMessage: false
+        settings:
+          url: http://alertmanager:9093
+
+policies:
+  - orgId: 1
+    receiver: Proxy Pool Alerts
+    group_by:
+      - '...'
+    matchers:
+      - team = proxy-platform
+    group_wait: 30s
+    group_interval: 5m
+    repeat_interval: 4h
+
